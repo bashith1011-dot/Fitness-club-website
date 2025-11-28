@@ -1,0 +1,98 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<section class="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-container">
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            <div id="formMessage" style="margin-top: 1rem;"></div>
+        </div>
+        
+        <div class="contact-info">
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h4>Visit Us</h4>
+                    <p>123 Fitness Street<br>Health City, HC 12345</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                    <h4>Call Us</h4>
+                    <p>+1 (555) 123-4567<br>Mon-Fri: 6AM-10PM</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h4>Email Us</h4>
+                    <p>info@fitlifeclub.com<br>support@fitlifeclub.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+    
+    fetch("/submit_contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        const messageDiv = document.getElementById("formMessage");
+        if (data.success) {
+            messageDiv.style.color = "green";
+            messageDiv.textContent = data.message;
+            document.getElementById("contactForm").reset();
+        } else {
+            messageDiv.style.color = "red";
+            messageDiv.textContent = data.message;
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        document.getElementById("formMessage").style.color = "red";
+        document.getElementById("formMessage").textContent = "An error occurred. Please try again.";
+    });
+});
+</script>
+{% endblock %}

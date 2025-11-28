@@ -1,0 +1,52 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Services{% endblock %}
+
+{% block content %}
+<section class="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-running"></i>
+            </div>
+            <h3>Personal Training</h3>
+            <p>One-on-one sessions with expert trainers</p>
+            <div class="price">799/month</div>
+            <ul style="text-align: left; margin: 1rem 0;">
+                <li>Custom workout plans</li>
+                <li>Nutrition guidance</li>
+                <li>Progress tracking</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3>Group Classes</h3>
+            <p>Fun and energetic group workouts</p>
+            <div class="price">499/month</div>
+            <ul style="text-align: left; margin: 1rem 0;">
+                <li>Yoga & Pilates</li>
+                <li>HIIT Training</li>
+                <li>Spin Classes</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-swimmer"></i>
+            </div>
+            <h3>Premium Membership</h3>
+            <p>Full access to all facilities</p>
+            <div class="price">999/month</div>
+            <ul style="text-align: left; margin: 1rem 0;">
+                <li>All equipment access</li>
+                <li>Unlimited classes</li>
+                <li>Pool & Sauna</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
